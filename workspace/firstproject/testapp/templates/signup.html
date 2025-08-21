@@ -1,0 +1,33 @@
+{% extends "menu.html" %}
+{% block new_user_content %}
+  <form action="http://127.0.0.1:8000/testapp/save-user/" method="post">
+    {% csrf_token %}
+    <div>
+        <label for="username">User Name</label>
+    </div>
+    <div>
+        <input type="text" name="username" id="username">
+    </div>
+    <div>
+        <label for="password">Password</label>
+    </div>
+    <div>
+        <input type="password" name="password" id="password">
+    </div>
+    <div>
+        <label for="realname">Real Name</label>
+    </div>
+    <div>
+        <input type="text" name="realname" id="realname">
+    </div>
+    <div>
+        <input type="submit" value="Sign Up">
+    </div>
+  </form>
+
+  <div>
+    {% if errormsg %}
+        <h2>{{ errormsg }}</h2>
+    {% endif %}
+  </div>
+{% endblock %}

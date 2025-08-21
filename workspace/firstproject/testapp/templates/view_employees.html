@@ -1,0 +1,25 @@
+{% extends "menu.html" %}
+{% block view_employee_content %}
+   <table>
+    <tr>
+        <th>Id</th>
+        <th>Employee No.</th>
+        <th>Employee Name</th>
+        <th>Employee Salary</th>
+    </tr>
+
+    {% for emp in employees %}
+    <tr>
+        
+        <td>{{emp.eno}}</td>
+        <td>{{emp.ename}}</td>
+        <td>{{emp.esalary}}</td>
+        <td><a href="http://127.0.0.1:8000/testapp/update-employee-form?id={{emp.id}}">Edit</a></td>
+        <td><a href="http://127.0.0.1:8000/testapp/delete-employee?id={{emp.id}}">Delete</a></td>
+    </tr>
+    {% endfor %}
+   </table>
+   {% if msg%}
+   <h2>{{msg}}</h2>
+   {%endif%}
+{% endblock %}

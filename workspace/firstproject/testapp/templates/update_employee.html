@@ -1,0 +1,30 @@
+{% extends "menu.html" %}
+{% block update_employee_content %}
+  <form action="http://127.0.0.1:8000/testapp/update-employee/" method="post">
+    {% csrf_token %}
+
+    <input type="hidden" name="id" value="{{emp.id}}">
+
+    <div>
+        <label for="eno">Employee Number</label>
+    </div>
+    <div>
+        <input type="text" name="eno" id="eno" value="{{emp.eno}}">
+    </div>
+    <div>
+        <label for="ename">Employee Name</label>
+    </div>
+    <div>
+        <input type="text" name="ename" id="ename" value="{{emp.ename}}">
+    </div>
+    <div>
+        <label for="esalary">Employee Salary</label>
+    </div>
+    <div>
+        <input type="text" name="esalary" id="esalary" value="{{emp.esalary}}">
+    </div>
+    <div>
+        <input type="submit" value="Update Record">
+    </div>
+  </form>
+{% endblock %}

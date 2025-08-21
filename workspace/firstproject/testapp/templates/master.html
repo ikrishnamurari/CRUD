@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'tablestyles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>My Website</h1>
+        <hr>
+    </div>
+    {% block menu %}
+    {% endblock %}
+    {% block home_content %}
+   
+    {% endblock %}
+    {% block contact_content %}
+    {% endblock%}
+    {% block about_content %}
+    {% endblock%}
+    {% block view_employee_content %}
+    {% endblock %}
+    {% block new_employee_content %}
+    {% endblock %}
+    {% block update_employee_content %}
+    {% endblock %}
+     {% block new_user_content %}
+    {% endblock %}
+    {% block login_content %}
+    {% endblock %}
+</body>
+</html>

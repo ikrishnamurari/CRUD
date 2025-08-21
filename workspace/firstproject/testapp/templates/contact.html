@@ -1,0 +1,21 @@
+{% extends "menu.html" %}
+{% load testapp_tags %}
+
+{% block contact_content %}
+<p>{% today %}</p>
+<blockquote>
+    {{quote | quotes}}
+</blockquote>
+<div>
+    <table>
+        <tr>
+            <th>Email</th>
+            <td>krishna@gmail.com</td>
+        </tr>
+        <tr>
+            <th>Mobile Number</th>
+            <td>6200854894</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}

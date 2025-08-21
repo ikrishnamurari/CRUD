@@ -1,0 +1,20 @@
+{% extends "master.html" %}
+{% block menu%}
+{% if request.session.realname %}
+<div>
+    <span><a href="http://127.0.0.1:8000/testapp/home">Home</a></span>
+    <span><a href="http://127.0.0.1:8000/testapp/about">About Us</a></span>
+    <span><a href="http://127.0.0.1:8000/testapp/contact">Conatct</a></span>
+    <span><a href="http://127.0.0.1:8000/testapp/new-employee-form">New Employee</a></span>
+    <span><a href="http://127.0.0.1:8000/testapp/view-employees">View Employees</a></span>
+    <span><a href="http://127.0.0.1:8000/testapp/logout">Logout</a></span>
+</div>
+{% endif %}
+
+{% if not request.session.realname %}
+<div>
+    <span><a href="http://127.0.0.1:8000/testapp/signup">Sign up</a></span>
+    <span><a href="http://127.0.0.1:8000/testapp/login">Login</a></span>
+</div>
+{% endif %}
+{% endblock %}

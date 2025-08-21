@@ -1,0 +1,27 @@
+{% extends "menu.html" %}
+{% block new_employee_content %}
+  <form action="http://127.0.0.1:8000/testapp/insert-employee/" method="post">
+    {% csrf_token %}
+    <div>
+        <label for="eno">Employee Number</label>
+    </div>
+    <div>
+        <input type="text" name="eno" id="eno">
+    </div>
+    <div>
+        <label for="ename">Employee Name</label>
+    </div>
+    <div>
+        <input type="text" name="ename" id="ename">
+    </div>
+    <div>
+        <label for="esalary">Employee Salary</label>
+    </div>
+    <div>
+        <input type="text" name="esalary" id="esalary">
+    </div>
+    <div>
+        <input type="submit" value="Insert Record">
+    </div>
+  </form>
+{% endblock %}

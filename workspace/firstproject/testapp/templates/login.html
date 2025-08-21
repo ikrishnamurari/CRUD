@@ -1,0 +1,27 @@
+{% extends "menu.html" %}
+{% block login_content %}
+  <form action="http://127.0.0.1:8000/testapp/login-validate/" method="post">
+    {% csrf_token %}
+    <div>
+        <label for="username">User Name</label>
+    </div>
+    <div>
+        <input type="text" name="username" id="username">
+    </div>
+    <div>
+        <label for="password">Password</label>
+    </div>
+    <div>
+        <input type="password" name="password" id="password">
+    </div>
+   
+    <div>
+        <input type="submit" value="Sign in">
+    </div>
+  </form>
+  <div>
+    {% if errormsg %}
+        <h2>{{errormsg}}</h2>
+    {% endif %}
+  </div>
+{% endblock %}
